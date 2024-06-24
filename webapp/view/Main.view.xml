@@ -1,0 +1,201 @@
+<mvc:View controllerName="ns.deloitte.freeman.r1074.ricef1074demplandash.controller.Main"
+     xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc"
+   	xmlns:table="sap.ui.table"
+    xmlns:f="sap.f" xmlns:footerbar="sap.ushell.ui.footerbar"
+	xmlns:semantic="sap.f.semantic" xmlns:core="sap.ui.core"  xmlns:sv="sap.ui.comp.smartvariants"
+	xmlns:smartFilterBar="sap.ui.comp.smartfilterbar" xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:customData="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+    <f:DynamicPage id="dynamicPage" fitContent="true">
+		<f:header>
+			<f:DynamicPageHeader id="dynamicHeader">
+            <smartFilterBar:SmartFilterBar id="smartFilterBar" smartVariant="idVariant"  entitySet="zi_lmd_demand_planning"
+				persistencyKey="UniqueAndStablePersistencyKey"  showFilterConfiguration="true"
+				beforeVariantFetch="onVariantSave" afterVariantLoad="afterVariantSave" showClearOnFB="false" clear="onFilterBarClear" search="onSearch">
+					<!-- <smartFilterBar:customData>
+                    <core:CustomData
+							key="defaultFilterBarExpanded"
+							value='{"EventIDModel>/": "true"}'/>
+						<core:CustomData
+							key="defaultShowAllFilters"
+							value='{"VH_many_filters": "true"}'/>
+                    	</smartFilterBar:customData> -->
+                <smartFilterBar:controlConfiguration>
+					<smartFilterBar:ControlConfiguration id="_IDEGen_controlconfiguration0" key="EventID" index="1" label="{i18n>EventID}" groupId="_BASIC"
+						width="300px" mandatory="notMandatory" visibleInAdvancedArea="true">
+                        <smartFilterBar:customControl>
+						<!-- <Input id="input" value="{EventIDModel>/EventID}" showClearIcon="true" change="onEnter" valueHelpRequest=".handleValueHelpEvent" showValueHelp="true"/> -->
+                        <MultiInput id="multiInput" valueHelpRequest=".handleValueHelpEvent" showSuggestion="true" >
+                        <!-- <MultiInput id="multiInput2" showSuggestion="false" width="300px" showValueHelp="false"> -->
+			            <!-- <core:Item id="CIItem" key="{EventIDModel>/EventID}" text="{EventIDModel>/EventID}" /> -->
+		                </MultiInput>	
+						</smartFilterBar:customControl>
+
+                        </smartFilterBar:ControlConfiguration>
+                        <smartFilterBar:ControlConfiguration id="_IDEGen_controlconfiguration12" key="EventDescription" index="2" label="{i18n>EventDescription}" groupId="_BASIC"
+						width="300px" mandatory="notMandatory" visibleInAdvancedArea="true">
+                        <smartFilterBar:customControl>
+						<!-- <Input id="input" value="{EventIDModel>/EventID}" showClearIcon="true" change="onEnter" valueHelpRequest=".handleValueHelpEvent" showValueHelp="true"/> -->
+                        <MultiInput id="multiInput2" valueHelpRequest=".handleValueHelpEventDes" showSuggestion="true" >
+                        <!-- <MultiInput id="multiInput2" showSuggestion="false" width="300px" showValueHelp="false"> -->
+			            <!-- <core:Item id="CIItem" key="{EventIDModel>/EventID}" text="{EventIDModel>/EventID}" /> -->
+		                </MultiInput>	
+						</smartFilterBar:customControl>
+
+                        </smartFilterBar:ControlConfiguration>
+                        
+					<smartFilterBar:ControlConfiguration id="_IDEGen_controlconfiguration1" key="Status" index="3" label="{i18n>Status}" groupId="_BASIC"
+						width="300px" mandatory="notMandatory" visibleInAdvancedArea="true">
+                        <smartFilterBar:customControl>
+                        	<MultiComboBox
+									id="multiComboBox"
+									selectionChange="customFieldChange">
+									<core:Item id="core1" key="1" text="In Progress"/>
+									<core:Item id="core2" key="2" text="New"/>
+									<core:Item id="core3" key="3" text="Completed"/>
+								</MultiComboBox>
+                        </smartFilterBar:customControl>
+                        </smartFilterBar:ControlConfiguration>
+                        <smartFilterBar:ControlConfiguration id="_IDEGen_controlconfiguration3" key="EventStartDate" index="4" label="{i18n>EventStartDate}" groupId="_BASIC"
+						width="300px" mandatory="notMandatory" visibleInAdvancedArea="true" 	
+							conditionType="{
+								module: 'sap.ui.comp.config.condition.DateRangeType',
+								defaultOperation: 'TODAYPLUSMINUSX'
+							}"> 
+                            <!-- THISYEAR  TODAYFROMTO   TODAYPLUSMINUSX -->
+                       </smartFilterBar:ControlConfiguration>
+                       <smartFilterBar:ControlConfiguration id="_IDEGen_controlconfiguration123" key="RefEventId" index="5" label="{i18n>RefEventId}" groupId="_BASIC"
+						width="300px" mandatory="notMandatory" visibleInAdvancedArea="true">
+                         <smartFilterBar:customControl>
+						<MultiInput id="multiInput3" valueHelpRequest=".handleValueHelpRefEvent" showSuggestion="true" >
+                        </MultiInput>	
+						</smartFilterBar:customControl>
+                       </smartFilterBar:ControlConfiguration>
+                       <smartFilterBar:ControlConfiguration id="_IDEGen_controlconfiguration124" key="Forecast" index="6" label="{i18n>Forecast}" groupId="_BASIC"
+						width="300px" mandatory="notMandatory" visibleInAdvancedArea="true" 	
+							conditionType="{
+								module: 'sap.ui.comp.config.condition.DateRangeType',
+								defaultOperation: 'TODAYPLUSMINUSX'
+							}">
+                        </smartFilterBar:ControlConfiguration>
+                        </smartFilterBar:controlConfiguration>
+                        
+			</smartFilterBar:SmartFilterBar>
+
+            </f:DynamicPageHeader>
+		</f:header>
+		<f:content>
+        <smartTable:SmartTable id="DemandPlanTable"   smartVariant="idVariant" class="sapUiNoContentPadding" entitySet="zi_lmd_demand_planning" beforeRebindTable="onRebindTable" header="Planning Dashboard"
+						tableType="ResponsiveTable"  enableExport="true" useTablePersonalisation="true" smartFilterId="smartFilterBar" useVariantManagement="true"
+						persistencyKey="SmartFilter_Explored" enableAutoBinding="true" showVariantManagement="false" showRowCount="true" enableAutoColumnWidth="true"
+                        initiallyVisibleFields="EventID,EventStartDate,Plant,Status,RefEventId,Forecast"
+						requestAtLeastFields="EventID,EventDescription,EventStartDate,Plant,Status,RefEventId,Forecast,RefEventDescription" ignoredFields="" exportType="UI5Client"
+                        customData:p13nDialogSettings='{filter:{visible:false} , sort:{visible:false}, group:{visible:false},columns:{visible:false} }' >
+                         <smartTable:customToolbar>
+                         <OverflowToolbar id="Toolbar1" style="Clear">
+                         <ToolbarSpacer id="Spacer1" />
+                        <Button id="compDemandPlan" text="{i18n>ComplDemand}" press="onCompDemand" type="Transparent" enabled="false"/>
+                        </OverflowToolbar>
+                        </smartTable:customToolbar>
+						<Table id="table" mode="SingleSelectLeft" selectionChange="onRowSelection" growing="true"
+			growingThreshold="200">
+            			<columns>
+						<Column id="CIColumn1">
+                    <customData>
+                        <core:CustomData key="p13nData" value='\{"columnKey": "EventID", "leadingProperty": "EventID"}' />
+                    </customData>
+                    <Label id="CILabel1" text="{i18n>EventID}" />
+                    <!-- <table:template>
+                        <Text id="CIText1"  text="{posid}"/>
+                    </table:template> -->
+                </Column>
+				<!-- <Column id="CIColumn2">
+                    <customData>
+                        <core:CustomData key="p13nData" value='\{"columnKey": "EventDescription", "leadingProperty": "EventDescription"}' />
+                    </customData>
+                    <Label id="CILabel2" text="{i18n>EventDescription}" /> -->
+                    <!-- <table:template>
+                        <Text id="CIText2"  text="{post1}"/>
+                    </table:template> -->
+                <!-- </Column> -->
+				<Column id="CIColumn3">
+                    <customData>
+                        <core:CustomData key="p13nData" value='\{"columnKey": "EventStartDate", "leadingProperty": "EventStartDate"}' />
+                    </customData>
+                    <Label id="CILabel3" text="{i18n>EventStartDate}" />
+                    <!-- <table:template> -->
+                        <!-- <Text id="CIText3"  text="{plfaz}"/> -->
+                        <!-- <Text id="CIText3" text="{
+				path: 'plfaz',
+				type: 'sap.ui.model.type.Date',
+				formatOptions: {
+					style: 'full'
+				}
+			}" />
+                    </table:template> -->
+                </Column>
+				<Column id="CIColumn4">
+                    <customData>
+                        <core:CustomData key="p13nData" value='\{"columnKey": "Plant", "leadingProperty": "Plant"}' />
+                    </customData>
+                    <Label id="CILabel4" text="{i18n>Plant}" />
+                    <!-- <table:template>
+                        <Text id="CIText4"  text="{refevent}"/>
+                    </table:template> -->
+                </Column>
+				<Column id="CIColumn5" >
+                    <customData>
+                        <core:CustomData key="p13nData" value='\{"columnKey": "Status", "leadingProperty": "Status"}' />
+                    </customData>
+                    <Label id="CILabel5" text="{i18n>Status}" />
+                    <!-- <table:template> -->
+                        <!-- <Text id="CIText5"  text="{zstatus}"/> -->
+                        <!-- <ObjectStatus id="CIText5" text="{zstatus}" state="{path:'zstatus', formatter: '.formatter.colourFormatter'}"/> -->
+                    <!-- </table:template> -->
+                </Column>
+				<Column id="CIColumn6" >
+                    <customData>
+                        <core:CustomData key="p13nData" value='\{"columnKey": "Forecast", "leadingProperty": "Forecast"}' />
+                    </customData>
+                    <Label id="CILabel6" text="{i18n>Forecast}" />
+                    <!-- <table:template> -->
+                        <!-- <Text id="CIText6"  text="{forecast}"/> -->
+                        	<!-- <Text id="CIText6" text="{
+				path: 'forecast',
+				type: 'sap.ui.model.type.Date',
+				formatOptions: {
+					style: 'short'
+				}
+			}" />
+                    </table:template> -->
+                </Column>
+				<Column id="CIColumn7" >
+                    <customData>
+                        <core:CustomData key="p13nData" value='\{"columnKey": "RefEventId", "leadingProperty": "RefEventId"}' />
+                    </customData>
+                    <Label id="CILabel7" text="{i18n>RefEventId}" />
+                    <!-- <table:template>
+                        <Text id="CIText7"  text="{werks}"/>
+                    </table:template> -->
+                </Column>
+				</columns>
+                <items>
+								<ColumnListItem id="_IDEGen_columnlistitem0" type="Navigation" press=".onPress">
+									<cells>
+                                    <!-- <Text id="CIText1"  text="{EventID}"/> -->
+                                    <Text id="CIText1"  text="{parts:['EventID' , 'EventDescription'], formatter:'.formatter.concatenateColumn'}"/>
+                                    <!-- <Text id="CIText2"  text="{EventDescription}"/> -->
+                                    <Text id="CIText3" text="{path: 'EventStartDate', type: 'sap.ui.model.type.Date', formatOptions: {style: 'full'}}" />
+                                    <Text id="CIText4"  text="{Plant}"/>
+                                    <ObjectStatus id="CIText5" text="{Status}" state="{path:'Status', formatter: '.formatter.colourFormatter'}"/>
+                                    <Text id="CIText6" text="{path: 'Forecast',	type: 'sap.ui.model.type.Date',	formatOptions: {style: 'short'}	}" />
+                                    <Text id="CIText7"  text="{parts:['RefEventId' , 'RefEventDescription'], formatter:'.formatter.concatenateColumn'}"/>
+                                    </cells>
+								</ColumnListItem>
+							</items>
+				</Table>
+
+                        </smartTable:SmartTable>
+
+        </f:content>
+	</f:DynamicPage>
+</mvc:View>

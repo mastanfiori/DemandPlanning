@@ -1,0 +1,200 @@
+<mvc:View controllerName="ns.deloitte.freeman.r1074.ricef1074demplandash.controller.Object" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc"  xmlns:f="sap.f"
+	xmlns:semantic="sap.f.semantic" xmlns:footerbar="sap.ushell.ui.footerbar" xmlns:core="sap.ui.core" 
+    xmlns:smartTable="sap.ui.comp.smarttable" xmlns:layout="sap.ui.layout" xmlns:table="sap.ui.table" height="100%">
+<f:DynamicPage id="dynamicPageId" preserveHeaderStateOnScroll="true"  showFooter="true" fitContent="true">
+	<f:title>
+            <f:DynamicPageTitle id="dynamicPageTitle">
+		 <f:heading>
+                    <Title id="titleText" text="{ItemViewModel>/Eventid}"/>
+                </f:heading>
+		<f:actions>
+                    <!-- Display Mode  -->
+                    <Button id="Edit" text="{i18n>edit}" visible="{= ${viewModel>/mode} === 'D' ? true : false }" press="onPressEdit" type="Emphasized"/>
+                    <Button id="CompDash" text="{i18n>demandPlan}" enabled="{= ${viewModel>/comMode} === 'E' ? true : false }" press="_onSaveData" type="Emphasized"/>
+                    
+                    <!-- Edit Mode  -->
+                    <Button id="Save" text="{i18n>save}" type="Emphasized" visible="{= ${viewModel>/mode} === 'E' ? true : false }" press="onPressSave"/>
+                    <Button id="cancel" text="{i18n>cancel}" visible="{= ${viewModel>/mode} === 'E' ? true : false }" press="onPressCancel" type="Emphasized"/>
+                </f:actions>
+	    </f:DynamicPageTitle>
+	</f:title>
+    <f:header>
+    <f:DynamicPageHeader id="pageHeader" pinnable="true">
+			<FlexBox id="flexbox" alignItems="Start" justifyContent="SpaceBetween">
+				<items>
+					<Panel id="panel" backgroundDesign="Transparent" class="sapUiNoContentPadding">
+						<content>
+                        <layout:HorizontalLayout id="horLayout" allowWrapping="true">
+                    <layout:VerticalLayout id="verLayout1" class="sapUiMediumMarginEnd">
+                        <ObjectAttribute id="objAttribute1" title="{i18n>EVENTID}" text="{parts:['ItemViewModel>/Eventid' , 'ItemViewModel>/Eventdesc'], formatter:'.formatter.concatenateColumn'}" />
+                        <ObjectAttribute id="objAttribute2" title="{i18n>Refeventid}" text="{parts:['ItemViewModel>/Refeventid' , 'ItemViewModel>/Refeventdesc'], formatter:'.formatter.concatenateColumn'}" />
+                    </layout:VerticalLayout>
+
+                    <layout:VerticalLayout id="verLayout2" class="sapUiMediumMarginEnd">
+                        <ObjectAttribute id="objAttribute3" title="{i18n>Plfaz}" text="{ItemViewModel>/PLFAZ}" />
+                        <ObjectAttribute id="objAttribute4" title="{i18n>Plsez}" text="{ItemViewModel>/PLSEZ}" />
+                    </layout:VerticalLayout>
+
+                     <layout:VerticalLayout id="verLayout3" class="sapUiMediumMarginEnd">
+                        <ObjectAttribute id="objAttribute5" title="{i18n>ZZ1_EVENT_FACILITY}" text="{ItemViewModel>/ZZ1_EVENT_FACILITY}" />
+                        <ObjectAttribute id="objAttribute6" title="{i18n>WERKS}" text="{ItemViewModel>/WERKS}" />
+                    </layout:VerticalLayout>
+
+                    <layout:VerticalLayout id="verLayout4">
+
+                        <ObjectStatus id="objAttribute7" title="{i18n>Status}" text=""></ObjectStatus>
+                        <Text id="StatusText" text=""></Text>
+                    </layout:VerticalLayout>
+
+                </layout:HorizontalLayout>
+                        </content>
+					</Panel>
+				</items>
+                </FlexBox>
+            </f:DynamicPageHeader>
+            </f:header>
+            <f:content>
+	<table:Table id="itemtable"  rows="{ItemViewModel>/HeaderToItemNav}" enableColumnReordering="true"
+    columnHeaderVisible="true">
+	<table:extension>
+		<OverflowToolbar id="Toolbar2"  style="Clear">
+		<ToolbarSpacer id="Spacer2" />
+		<Button id="newMaterial" text="Add New Material" visible="{= ${viewModel>/mode} === 'E' ? true : false }" press="_onNewMaterial" type="Transparent" />
+		<Label id="texttotalValue" text=""></Label>
+        <Button id="export" icon="sap-icon://excel-attachment" press="onExport"/>
+		</OverflowToolbar>
+		</table:extension>
+		<table:columns>
+                        <table:Column id="CIitemColumn1" sortProperty="Matnr" filterProperty="Matnr" showSortMenuEntry="true" showFilterMenuEntry="true" width="12rem">
+                            <!-- <table:customData>
+                            <core:CustomData key="p13nData" value='\{"columnKey": "Matnr", "leadingProperty": "Matnr"}' />
+                            </table:customData> -->
+                            <table:label>
+                            <Label id="CIitemLabel1" text="{i18n>Matnr}" />
+                            </table:label>
+                             <table:template>
+                            <Text id="CITextitem1"  text="{parts:['ItemViewModel>Matnr' , 'ItemViewModel>Maktx'], formatter:'.formatter.concatenateColumn'}"/>
+                                
+                            </table:template>
+                        </table:Column>
+                        <!-- <table:Column id="CIitemColumn2" >
+                            <table:customData>
+                            <core:CustomData key="p13nData" value='\{"columnKey": "Attyp", "leadingProperty": "Attyp"}' />
+                            </table:customData>
+                            <Label id="CIitemLabel2" text="{i18n>Attyp}" />
+                             <table:template>
+                            <Text id="CITextitem2"  text="{ItemViewModel>Attyp}"/>
+                            </table:template>
+                        </table:Column> -->
+                        <table:Column id="CIitemColumn3" sortProperty="Extwg" filterProperty="Extwg" >
+                            <table:customData>
+                            <core:CustomData key="p13nData" value='\{"columnKey": "Extwg", "leadingProperty": "Extwg"}' />
+                            </table:customData>
+                            <Label id="CIitemLabel3" text="{i18n>Extwg}" />
+                             <table:template>
+                        <Text id="CITextitem3"  text="{parts:['ItemViewModel>Extwg' , 'ItemViewModel>EWBEZ'], formatter:'.formatter.concatenateColumn'}"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column id="CIitemColumn4" sortProperty="Matkl" filterProperty="Matkl" >
+                            <table:customData>
+                            <core:CustomData key="p13nData" value='\{"columnKey": "Matkl", "leadingProperty": "Matkl"}' />
+                            </table:customData>
+                            <Label id="CIitemLabel4" text="{i18n>Matkl}" />
+                             <table:template>
+                        <Text id="CITextitem4"  text="{parts:['ItemViewModel>Matkl' , 'ItemViewModel>WGBEZ'], formatter:'.formatter.concatenateColumn'}"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column id="CIitemColumn5" sortProperty="Matcattype" filterProperty="Matcattype">
+                            <table:customData>
+                            <core:CustomData key="p13nData" value='\{"columnKey": "Matcattype", "leadingProperty": "Matcattype"}' />
+                            </table:customData>
+                            <Label id="CIitemLabel5" text="{i18n>Matcattype}" />
+                             <table:template>
+                        <Text id="CITextitem5"  text="{ItemViewModel>Matcattype}"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column id="CIitemColumn6" sortProperty="Owner" filterProperty="Owner" width="8rem">
+                            <table:customData>
+                            <core:CustomData key="p13nData" value='\{"columnKey": "Owner", "leadingProperty": "Owner"}' />
+                            </table:customData>
+                            <Label id="CIitemLabel6" text="{i18n>Owner}" />
+                             <table:template>
+                        <Text id="CITextitem6"  text="{ItemViewModel>Owner}"/>
+                            </table:template>
+                        </table:Column>
+                        <!-- <Column id="CIitemColumn6" >
+                            <customData>
+                            <core:CustomData key="p13nData" value='\{"columnKey": "Maktx", "leadingProperty": "Maktx"}' />
+                            </customData>
+                            <Label id="CIitemLabel6" text="{i18n>Maktx}" />
+                        </Column> -->
+                        <table:Column id="CIitemColumn7" sortProperty="Color" filterProperty="Color"  width="6rem">
+                            <table:customData>
+                            <core:CustomData key="p13nData" value='\{"columnKey": "Color", "leadingProperty": "Color"}' />
+                            </table:customData>
+                            <Label id="CIitemLabel7" text="{i18n>Color}" />
+                             <table:template>
+                        <Text id="CITextitem7"  text="{ItemViewModel>Color}"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column id="CIitemColumn8" sortProperty="Histquantity" filterProperty="Histquantity">
+                            <table:customData>
+                            <core:CustomData key="p13nData" value='\{"columnKey": "Histquantity", "leadingProperty": "Histquantity"}' />
+                            </table:customData>
+                            <Label id="CIitemLabel8" text="{i18n>Histquantity}" />
+                             <table:template>
+                        <Text id="CITextitem8"  text="{ItemViewModel>Histquantity}"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column id="CIitemColumn9" sortProperty="Currquantity" filterProperty="Currquantity" >
+                            <table:customData>
+                            <core:CustomData key="p13nData" value='\{"columnKey": "Currquantity", "leadingProperty": "Currquantity"}' />
+                            </table:customData>
+                            <Label id="CIitemLabel9" text="{i18n>Currquantity}" />
+                             <table:template>
+                        <Text id="CITextitem9"  text="{ItemViewModel>Currquantity}"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column id="CIitemColumn10" visible="{= ${viewModel>/mode} === 'E' ? true : false }" sortProperty="Estquantity" filterProperty="Estquantity">
+                            <table:customData>
+                            <core:CustomData key="p13nData" value='\{"columnKey": "Estquantity", "leadingProperty": "Estquantity"}' />
+                            </table:customData>
+                            <Label id="CIitemLabel10" text="{i18n>Estquantity}" />
+                             <table:template>
+                        <Input id="CITextitem10"  value="{ItemViewModel>Estquantity}" change="onQtyChange" editable="{path:'ItemViewModel>Matflag',formatter:'.formatter.edit'}"/>
+                                
+                            </table:template>
+                        </table:Column>
+                        <table:Column id="CIitemColumn11" visible="{= ${viewModel>/mode} === 'D' ? true : false }" sortProperty="Estquantity" filterProperty="Estquantity">
+                            <table:customData>
+                            <core:CustomData key="p13nData" value='\{"columnKey": "Estquantity", "leadingProperty": "Estquantity"}' />
+                            </table:customData>
+                            <Label id="CIitemLabel11" text="{i18n>Estquantity}" />
+                             <table:template>
+                        <Text id="CITextitem11"  text="{ItemViewModel>Estquantity}"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column id="CIitemColumn12" visible="false">
+                            <table:customData>
+                            <core:CustomData key="p13nData" value='\{"columnKey": "Matflag", "leadingProperty": "Matflag"}' />
+                            </table:customData>
+                            <Label id="CIitemLabel12" text="{i18n>Matflag}" />
+                             <table:template>
+                        <Text id="CITextitem12"  text="{ItemViewModel>Matflag}"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column id="CIitemColumn13" visible="{= ${ItemViewModel>/LockFlag} === 'X' ? true : false }" width="6rem">
+                            <table:customData>
+                            <core:CustomData key="p13nData" value='\{"columnKey": "LockQuantity", "leadingProperty": "LockQuantity"}' />
+                            </table:customData>
+                            <Label id="CIitemLabel13" text="{i18n>LockQuantity}" />
+                             <table:template>
+                        <Text id="CITextitem13"  text="{ItemViewModel>LockQuantity}"/>
+                            </table:template>
+                        </table:Column>
+                        </table:columns>
+	</table:Table>
+	</f:content>
+
+</f:DynamicPage> 
+</mvc:View>

@@ -1,0 +1,43 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+<!-- <VBox id="vbox"> -->
+<TableSelectDialog id="refeventIDVH"
+        noDataText="No Activities Found"
+        title="Select Reference EventID"
+        liveChange=".onValueHelpREFEventSearch"
+        search=".onValueHelpREFEventSearch"
+        confirm=".onValueHelprefEvent"
+        cancel=".onValueHelpClose"
+        showClearButton="false"
+        multiSelect="true"
+        items="{
+			path : 'oVHService>/RefEventValueHelp'
+		}"
+        resizable="true"
+        draggable="true"
+        contentHeight="60%"
+        contentWidth="60%"
+        growing="true"
+		
+    >
+	<columns>
+            <Column id="VHColumn11" hAlign="Left">
+                <header>
+                    <Text id="VHText11" text="Reference EventID" />
+                </header>
+            </Column>
+            <Column id="VHColumn21" demandPopin="true" hAlign="Left">
+                <header>
+                    <Text id="VHText21" text="Reference EventID Description" />
+                </header>
+            </Column>
+			</columns>
+			<ColumnListItem id="columlistid1" selected="{selected}">
+            <cells>
+			<Text id="columnitendata11" text="{oVHService>ReferenceEvent}" />
+                <Text id="columnitendata21" text="{oVHService>Description}" />
+			 </cells>
+        </ColumnListItem>
+	</TableSelectDialog>
+<!-- </VBox> -->
+
+</core:FragmentDefinition>

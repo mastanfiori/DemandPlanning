@@ -1,0 +1,53 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m">
+<!-- <TableSelectDialog id="MaterialVH"
+        noDataText="No Activities Found"
+        title="Select Material"
+        liveChange="._handleMaterialVHValueHelpSearch"
+        search="._handleMaterialVHValueHelpSearch"
+        confirm="._handleMaterialVHValueHelpConfirm"
+        cancel="._handleValueHelpDialogClose"
+        showClearButton="false"
+        multiSelect="false"
+        items="{
+			path : 'MatVHModel>/'
+		}"
+        resizable="true"
+        draggable="true"
+        contentHeight="60%"
+        contentWidth="60%"
+    >
+	<columns>
+            <Column id="matVHColumn1" hAlign="Left">
+                <header>
+                    <Text id="matVHText1" text="Event ID" />
+                </header>
+            </Column>
+            <Column id="matVHColumn2" demandPopin="true" hAlign="Left">
+                <header>
+                    <Text id="matVHText2" text="Event ID Description" />
+                </header>
+            </Column>
+			</columns>
+			<ColumnListItem id="matcolumlistid" selected="{selected}">
+            <cells>
+			<Text id="matcolumnitendata1" text="{MatVHModel>material}" />
+                <Text id="matcolumnitendata2" text="{MatVHModel>Description}" />
+			 </cells>
+        </ColumnListItem>
+	</TableSelectDialog> -->
+
+
+    <SelectDialog
+        id="_IDGenSelectDialogMaterialVH"
+        title="Material"
+        class="sapUiPopupWithPadding"
+        items="{MatVHModel>/}"
+        search="_handleMaterialVHValueHelpSearch"
+        confirm="_handleMaterialVHValueHelpConfirm"
+        cancel="_handleValueHelpDialogClose"
+        liveChange="_handleMaterialVHValueHelpSearch"
+        multiSelect="false" rememberSelections="true" showClearButton="true"
+    >
+        <StandardListItem id="_IDGenStandardListItemMaterialVH" title="{MatVHModel>material}" description="{MatVHModel>Description}"/>
+    </SelectDialog>
+</core:FragmentDefinition>

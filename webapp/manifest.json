@@ -1,0 +1,207 @@
+{
+  "_version": "1.59.0",
+  "sap.app": {
+    "id": "ns.deloitte.freeman.r1074.ricef1074demplandash",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.13.3",
+      "toolsId": "72fcd9f0-6408-4792-bad3-6a3e64a209e9"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZUI_LMD_DEMAND_INITIAL_V2/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "ZLMD_DEMAND_PLANNING_SRV": {
+        "uri": "/sap/opu/odata/sap/ZLMD_DEMAND_PLANNING_SRV/",
+        "type": "OData",
+        "settings": {
+          "localUri": "localService/ZLMD_DEMAND_PLANNING_SRV/metadata.xml"
+         
+        }
+      },
+      "ZUI_LMD_DEMAND_VH_V2": {
+        "uri": "/sap/opu/odata/sap/ZUI_LMD_DEMAND_VH_V2/",
+        "type": "OData",
+        "settings": {
+          "localUri": "localService/ZUI_LMD_DEMAND_VH_V2/metadata.xml"
+         
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "config": {
+      "sapFiori2Adaptation": true,
+      "fullWidth": "true"
+      },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.123.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.suite.ui.generic.template": {},
+        "sap.ui.comp": {},
+        "sap.ui.generic.app": {},
+        "sap.ui.table": {},
+        "sap.ushell": {}
+      }
+    },
+    "config": {
+      "sapFiori2Adaptation": true,
+      "fullWidth": "true"
+      },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "ns.deloitte.freeman.r1074.ricef1074demplandash.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      },
+      "oNewService": {
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "dataSource": "ZLMD_DEMAND_PLANNING_SRV",
+        "preload": true,
+        "settings": {
+          "defaultOperationMode": "Server",
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "Request"
+        }
+      },
+      "oVHService": {
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "dataSource": "ZUI_LMD_DEMAND_VH_V2",
+        "preload": true,
+        "settings": {
+          "defaultOperationMode": "Server",
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "InLine"
+        }
+      },
+      "EventModel":{
+        "type": "sap.ui.model.json.JSONModel",
+        "preload": true,
+        "settings": {}
+      },
+      "ItemViewModel":{
+        "type": "sap.ui.model.json.JSONModel",
+        "preload": true,
+        "settings": {}
+      },
+      "MatModel":{
+        "type": "sap.ui.model.json.JSONModel",
+        "preload": true,
+        "settings": {}
+      },
+      "EventIDModel":{
+        "type": "sap.ui.model.json.JSONModel",
+        "preload": true,
+        "settings": {}
+      },
+      "viewModel":{
+        "type": "sap.ui.model.json.JSONModel",
+        "preload": true,
+        "settings": {}
+      },
+      "cancelModel":{
+        "type": "sap.ui.model.json.JSONModel",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "ns.deloitte.freeman.r1074.ricef1074demplandash.view",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "clearControlAggregation": false
+      },
+      "routes": [
+        {
+          "name": "RouteMain",
+          "pattern": ":?query:",
+          "target": [
+            "TargetMain"
+          ]
+        },
+        {
+          "pattern": "object/{eventId},{refId},{status}",
+          "name": "object",
+          "target": [
+              "object"
+          ]
+      }
+      ],
+      "targets": {
+        "TargetMain": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Main",
+          "viewName": "Main"
+        },
+        "object": {
+          "viewName": "Object",
+          "viewId": "object",
+          "viewLevel": 2       
+      }
+      }
+    },
+    "rootView": {
+      "viewName": "ns.deloitte.freeman.r1074.ricef1074demplandash.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "App"
+    }
+  }
+}

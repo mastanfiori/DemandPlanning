@@ -1,0 +1,36 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:f="sap.ui.layout.form" xmlns:l="sap.ui.layout"
+ xmlns:smartField="sap.ui.comp.smartfield" xmlns:ndc="sap.ndc" xmlns:u="sap.ui.comp.valuehelpdialog">
+    <Dialog title = "Event Details" id="dialog" >
+        <f:SimpleForm
+        id="EvendID"
+        editable="true"
+        layout="ResponsiveGridLayout"
+        labelSpanXL="3"
+        labelSpanL="3"
+        labelSpanM="3"
+        labelSpanS="12"
+        adjustLabelSpan="false"
+        emptySpanXL="4"
+        emptySpanL="2"
+        emptySpanM="1"
+        emptySpanS="0"
+        columnsXL="1"
+        columnsL="1"
+        columnsM="1"
+        singleContainerFullSize="true"
+    >
+        <f:content>
+        <Label id="_IDGenLabel1" text="Event ID" />
+        <Input id="idEventID" value="{parts:['EventModel>/EventID' , 'EventModel>/EventDescription'], formatter:'.formatter.concatenateColumn'}"  editable="false" />
+        <Label id="_IDGenLabel2" text="Reference Event ID" />
+        <Input id="idEventIDREF" value="{EventModel>/RefEventId}"  showSuggestion="false" showValueHelp="true" valueHelpRequest="onEventReference" change="onEventInputChange" /> 
+        </f:content>
+    </f:SimpleForm>
+    <beginButton>
+   <Button id="button1" text="Ok" type="Emphasized" press="onSave"/>
+   </beginButton>
+   <endButton>
+   <Button id="button2" text="Cancel" type="Emphasized" press="onCancel"/>
+   </endButton>
+    </Dialog>
+</core:FragmentDefinition>

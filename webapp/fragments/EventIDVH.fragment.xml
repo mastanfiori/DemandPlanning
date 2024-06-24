@@ -1,0 +1,43 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+<!-- <VBox id="vbox"> -->
+<TableSelectDialog id="eventIDVH"
+        noDataText="No Activities Found"
+        title="Select Event ID"
+        liveChange=".onValueHelpEventIDSearch"
+        search=".onValueHelpEventIDSearch"
+        confirm=".onValueHelpEventID"
+        cancel=".onValueHelpClose"
+        showClearButton="false"
+        multiSelect="true"
+        items="{
+			path : 'oVHService>/EVentIdValueHelp'
+		}"
+        resizable="true"
+        draggable="true"
+        contentHeight="60%"
+        contentWidth="60%"
+        growing="true"
+		
+    >
+	<columns>
+            <Column id="VHColumn1" hAlign="Left">
+                <header>
+                    <Text id="VHText1" text="Event ID" />
+                </header>
+            </Column>
+            <Column id="VHColumn2" demandPopin="true" hAlign="Left">
+                <header>
+                    <Text id="VHText2" text="Event ID Description" />
+                </header>
+            </Column>
+			</columns>
+			<ColumnListItem id="columlistid" selected="{selected}">
+            <cells>
+			<Text id="columnitendata1" text="{oVHService>EventID}" />
+                <Text id="columnitendata2" text="{oVHService>EventDescription}" />
+			 </cells>
+        </ColumnListItem>
+	</TableSelectDialog>
+<!-- </VBox> -->
+
+</core:FragmentDefinition>
