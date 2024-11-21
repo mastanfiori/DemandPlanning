@@ -1,6 +1,6 @@
 <core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
 <!-- <VBox id="vbox"> -->
-<TableSelectDialog id="eventIDVH"
+<TableSelectDialog 
         noDataText="No Activities Found"
         title="Select Event ID"
         liveChange=".onValueHelpEventIDSearch"
@@ -20,21 +20,21 @@
 		
     >
 	<columns>
-            <Column id="VHColumn1" hAlign="Left">
+            <Column id="VHColumn1EventID" hAlign="Left">
                 <header>
-                    <Text id="VHText1" text="Event ID" />
+                    <Text id="VHText1EventID" text="Event ID" />
                 </header>
             </Column>
-            <Column id="VHColumn2" demandPopin="true" hAlign="Left">
+            <Column id="VHColumn2EventID" demandPopin="true" hAlign="Left">
                 <header>
-                    <Text id="VHText2" text="Event ID Description" />
+                    <Text id="VHText2EventID" text="Event ID Description" />
                 </header>
             </Column>
 			</columns>
-			<ColumnListItem id="columlistid" selected="{selected}">
+			<ColumnListItem id="columlistidEventID" selected="{selected}">
             <cells>
-			<Text id="columnitendata1" text="{oVHService>EventID}" />
-                <Text id="columnitendata2" text="{oVHService>EventDescription}" />
+			<Text  text="{oVHService>EventID}" />
+                <Text  text="{oVHService>EventDescription}" />
 			 </cells>
         </ColumnListItem>
 	</TableSelectDialog>

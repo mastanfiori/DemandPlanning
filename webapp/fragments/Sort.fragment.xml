@@ -1,0 +1,26 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<ViewSettingsDialog 
+		confirm="handleSortDialogConfirm">
+		<sortItems>
+			<ViewSettingsItem id="_IDGenViewSettingsItem1" text="{i18n>Matnr}" key="Matnr" selected="true" />
+			<ViewSettingsItem id="_IDGenViewSettingsItem2" text="{i18n>Maktx}" key="Maktx" />
+			<ViewSettingsItem id="_IDGenViewSettingsItem3" text="{i18n>Color}" key="Color" />
+			<ViewSettingsItem id="_IDGenViewSettingsItem4" text="{i18n>Extwg}" key="Extwg" />
+            <ViewSettingsItem id="_IDGenViewSettingsItem5" text="{i18n>EWBEZ}" key="EWBEZ" />
+            <ViewSettingsItem id="_IDGenViewSettingsItem6" text="{i18n>WGBEZ}" key="WGBEZ" />
+            <ViewSettingsItem id="_IDGenViewSettingsItem7" text="{i18n>Owner}" key="Owner" />
+            <ViewSettingsItem id="_IDGenViewSettingsItem8" text="{i18n>Uom}" key="Uom" />
+            <ViewSettingsItem id="_IDGenViewSettingsItem9" text="{i18n>Histquantity}" key="Histquantity" />
+            <ViewSettingsItem id="_IDGenViewSettingsItem10" text="{i18n>Currquantity}" key="Currquantity" />
+            <ViewSettingsItem id="_IDGenViewSettingsItem11" text="{i18n>Estquantity}" key="Estquantity" />
+            <ViewSettingsItem id="_IDGenViewSettingsItem12" text="{i18n>NonEPCMaterial}" key="NonEPCMaterial" />
+            <ViewSettingsItem id="_IDGenViewSettingsItem13" text="{i18n>Surpquantity}" key="Surpquantity" />
+            <ViewSettingsItem id="_IDGenViewSettingsItem14" text="{i18n>Opsquantity}" key="Opsquantity" />
+            <ViewSettingsItem id="_IDGenViewSettingsItem15" text="{i18n>Roundedquantity}" key="Roundedquantity" />
+            <ViewSettingsItem id="_IDGenViewSettingsItem16" text="{i18n>Rolloverreadydate}" key="Rolloverreadydate" />
+		</sortItems>
+        </ViewSettingsDialog>
+       
+</core:FragmentDefinition>

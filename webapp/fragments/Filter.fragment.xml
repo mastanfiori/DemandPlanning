@@ -1,0 +1,91 @@
+ <core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+ <ViewSettingsDialog 
+		confirm="handleFilterDialogConfirm">
+        <filterItems>
+    <ViewSettingsFilterItem id="_IDGenViewSettingsItem21" text="{i18n>Matnr}" key="Matnr" items="{UniqueItemsModel>/Matnr}">
+        <items>
+                    <ViewSettingsItem id="_IDGenViewSettingsItemFtlter1" text="{UniqueItemsModel>Matnr}" key="Matnr" />
+                </items>
+        </ViewSettingsFilterItem>
+        <ViewSettingsFilterItem id="_IDGenViewSettingsItem22" text="{i18n>Maktx}" key="Maktx" items="{UniqueItemsModel>/Maktx}">
+         <items>
+                    <ViewSettingsItem id="_IDGenViewSettingsItemFtlter2"  text="{UniqueItemsModel>Maktx}" key="Maktx" />
+                </items>
+        </ViewSettingsFilterItem>
+			<ViewSettingsFilterItem id="_IDGenViewSettingsItem23" text="{i18n>Color}" key="Color" items="{UniqueItemsModel>/Color}">
+             <items>
+                    <ViewSettingsItem id="_IDGenViewSettingsItemFtlter3"  text="{UniqueItemsModel>Color}" key="Color" />
+                </items>
+            </ViewSettingsFilterItem>
+            <ViewSettingsFilterItem id="_IDGenViewSettingsItem24" text="{i18n>Extwg}" key="Extwg" items="{UniqueItemsModel>/Extwg}">
+             <items>
+                    <ViewSettingsItem id="_IDGenViewSettingsItemFtlter4"  text="{UniqueItemsModel>Extwg}" key="Extwg" />
+                </items>
+            </ViewSettingsFilterItem>
+            <ViewSettingsFilterItem id="_IDGenViewSettingsItem25" text="{i18n>EWBEZ}" key="EWBEZ" items="{UniqueItemsModel>/EWBEZ}">
+             <items>
+                    <ViewSettingsItem id="_IDGenViewSettingsItemFtlter5"  text="{UniqueItemsModel>EWBEZ}" key="EWBEZ" />
+                </items>
+            </ViewSettingsFilterItem>
+            <ViewSettingsFilterItem id="_IDGenViewSettingsItem26" text="{i18n>WGBEZ}" key="WGBEZ" items="{UniqueItemsModel>/WGBEZ}">
+             <items>
+                    <ViewSettingsItem id="_IDGenViewSettingsItemFtlter6"  text="{UniqueItemsModel>WGBEZ}" key="WGBEZ" />
+                </items>
+            </ViewSettingsFilterItem>
+            <ViewSettingsFilterItem id="_IDGenViewSettingsItem27" text="{i18n>Owner}" key="Owner" items="{UniqueItemsModel>/Owner}">
+             <items>
+                    <ViewSettingsItem id="_IDGenViewSettingsItemFtlter7"  text="{UniqueItemsModel>Owner}" key="Owner" />
+                </items>
+            </ViewSettingsFilterItem>
+            <ViewSettingsFilterItem id="_IDGenViewSettingsItem28" text="{i18n>Uom}" key="Uom" items="{UniqueItemsModel>/Uom}">
+             <items>
+                    <ViewSettingsItem id="_IDGenViewSettingsItemFtlter8"  text="{UniqueItemsModel>Uom}" key="Uom" />
+                </items>
+            </ViewSettingsFilterItem>
+            <ViewSettingsFilterItem id="_IDGenViewSettingsItem29" text="{i18n>Histquantity}" key="Histquantity" items="{UniqueItemsModel>/Histquantity}"> 
+             <items>
+                    <ViewSettingsItem id="_IDGenViewSettingsItemFtlter9"  text="{UniqueItemsModel>Histquantity}" key="Histquantity" />
+                </items>           
+            </ViewSettingsFilterItem>
+            <ViewSettingsFilterItem id="_IDGenViewSettingsItem210" text="{i18n>Currquantity}" key="Currquantity" items="{UniqueItemsModel>/Currquantity}">
+             <items>
+                    <ViewSettingsItem id="_IDGenViewSettingsItemFtlter10"  text="{UniqueItemsModel>Currquantity}" key="Currquantity" />
+                </items>
+            </ViewSettingsFilterItem>
+            <ViewSettingsFilterItem id="_IDGenViewSettingsItem211" text="{i18n>Estquantity}" key="Estquantity" items="{UniqueItemsModel>/Estquantity}">
+             <items>
+                    <ViewSettingsItem id="_IDGenViewSettingsItemFtlter11"  text="{UniqueItemsModel>Estquantity}" key="Estquantity" />
+                </items>
+            </ViewSettingsFilterItem>
+            <ViewSettingsFilterItem id="_IDGenViewSettingsItem212" text="{i18n>NonEPCMaterial}" key="NonEPCMaterial" items="{UniqueItemsModel>/NonEPCMaterial}">
+             <items>
+                    <ViewSettingsItem id="_IDGenViewSettingsItemFtlter12"  text="{UniqueItemsModel>NonEPCMaterial}" key="NonEPCMaterial" />
+                </items>
+            </ViewSettingsFilterItem>
+            <ViewSettingsFilterItem id="_IDGenViewSettingsItem213" text="{i18n>Surpquantity}" key="Surpquantity" items="{UniqueItemsModel>/Surpquantity}">
+             <items>
+                    <ViewSettingsItem id="_IDGenViewSettingsItemFtlter13"  text="{UniqueItemsModel>Surpquantity}" key="Surpquantity" />
+                </items>
+            </ViewSettingsFilterItem>
+            <ViewSettingsFilterItem id="_IDGenViewSettingsItem214" text="{i18n>Opsquantity}" key="Opsquantity" items="{UniqueItemsModel>/Opsquantity}">
+             <items>
+                    <ViewSettingsItem id="_IDGenViewSettingsItemFtlter14"  text="{UniqueItemsModel>Opsquantity}" key="Opsquantity" />
+                </items>
+            </ViewSettingsFilterItem>
+            <ViewSettingsFilterItem id="_IDGenViewSettingsItem215" text="{i18n>Roundedquantity}" key="Roundedquantity" items="{UniqueItemsModel>/Roundedquantity}">
+             <items>
+                    <ViewSettingsItem id="_IDGenViewSettingsItemFtlter15"  text="{UniqueItemsModel>Roundedquantity}" key="Roundedquantity" />
+                </items>
+            </ViewSettingsFilterItem>
+            <ViewSettingsFilterItem id="_IDGenViewSettingsItem216" text="{i18n>Rolloverreadydate}" key="Rolloverreadydate" items="{UniqueItemsModel>/Rolloverreadydate}">
+             <items>
+                    <ViewSettingsItem id="_IDGenViewSettingsItemFtlter16"  text="{UniqueItemsModel>Rolloverreadydate}" key="Rolloverreadydate" />
+                </items>
+            </ViewSettingsFilterItem>
+
+       
+        </filterItems>
+	</ViewSettingsDialog>
+    </core:FragmentDefinition>

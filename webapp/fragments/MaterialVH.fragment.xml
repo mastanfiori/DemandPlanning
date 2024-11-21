@@ -9,7 +9,7 @@
         showClearButton="false"
         multiSelect="false"
         items="{
-			path : 'MatVHModel>/'
+			path : 'oVHService>/AddMaterial'
 		}"
         resizable="true"
         draggable="true"
@@ -30,14 +30,14 @@
 			</columns>
 			<ColumnListItem id="matcolumlistid" selected="{selected}">
             <cells>
-			<Text id="matcolumnitendata1" text="{MatVHModel>material}" />
-                <Text id="matcolumnitendata2" text="{MatVHModel>Description}" />
+			<Text id="matcolumnitendata1" text="{oVHService>material}" />
+                <Text id="matcolumnitendata2" text="{oVHService>Description}" />
 			 </cells>
         </ColumnListItem>
 	</TableSelectDialog> -->
 
 
-    <SelectDialog
+    <!-- <SelectDialog
         id="_IDGenSelectDialogMaterialVH"
         title="Material"
         class="sapUiPopupWithPadding"
@@ -46,8 +46,49 @@
         confirm="_handleMaterialVHValueHelpConfirm"
         cancel="_handleValueHelpDialogClose"
         liveChange="_handleMaterialVHValueHelpSearch"
-        multiSelect="false" rememberSelections="true" showClearButton="true"
+        multiSelect="false" rememberSelections="true" showClearButton="true" growing="true" growingThreshold="100"
     >
         <StandardListItem id="_IDGenStandardListItemMaterialVH" title="{MatVHModel>material}" description="{MatVHModel>Description}"/>
-    </SelectDialog>
+    </SelectDialog> -->
+
+
+    <TableSelectDialog 
+        noDataText="No Activities Found"
+        title="Select New Material"
+        liveChange=".onValueHelpEventDesSearch"
+        search=".onValueHelpEventDesSearch"
+        confirm=".onValueHelpEventDes"
+        cancel=".onValueHelpClose"
+        showClearButton="false"
+        multiSelect="true"
+        selectionChange="onMaterialValueChange"
+        items="{
+			path : 'oVHService>/MaterialValueHelp'
+		}"
+        resizable="true"
+        draggable="true"
+        contentHeight="60%"
+        contentWidth="60%"
+        growing="true"
+		
+    >
+	<columns>
+            <Column id="VHColumn111MaterialVH" hAlign="Left">
+                <header>
+                    <Text id="VHText111MaterialVH" text="Material Number" />
+                </header>
+            </Column>
+            <Column id="VHColumn212MaterialVH" demandPopin="true" hAlign="Left">
+                <header>
+                    <Text id="VHText222MaterialVH" text="Material Description" />
+                </header>
+            </Column>
+			</columns>
+			<ColumnListItem id="columlistid111MaterialVH" selected="{selected}">
+            <cells>
+			<Text  text="{oVHService>Material}" />
+                <Text  text="{oVHService>Description}" />
+			 </cells>
+        </ColumnListItem>
+	</TableSelectDialog>
 </core:FragmentDefinition>

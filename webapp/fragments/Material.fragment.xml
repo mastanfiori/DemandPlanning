@@ -2,7 +2,6 @@
  xmlns:smartField="sap.ui.comp.smartfield" xmlns:ndc="sap.ndc" xmlns:u="sap.ui.comp.valuehelpdialog">
     <Dialog title = "Material" id="mat">
      <f:SimpleForm
-        id="Material"
         editable="true"
         layout="ResponsiveGridLayout"
         labelSpanXL="3"
@@ -20,15 +19,15 @@
         singleContainerFullSize="true"
     >
         <f:content>
-        <Label id="_IDGenLabelMat1" text="Material" />
-        <Input id="idMaterial" value="{MatModel>/material}"  showSuggestion="false" showValueHelp="true" valueHelpRequest="_onMaterialVH"  />
+        <Label id="_IDGenLabelMat1Mat" text="Material" />
+        <MultiInput id="idMaterialMat" value="{MatModel>/material}"  showSuggestion="false" showValueHelp="true" valueHelpRequest="_onMaterialVH"  />
         </f:content>
     </f:SimpleForm>
     <beginButton>
-   <Button id="button1onPost" text="Post" type="Emphasized" press="_onPost"/>
+   <Button id="button1onPostMat" text="Post" type="Emphasized" press="_onPost"/>
    </beginButton>
    <endButton>
-   <Button id="button2onCancel" text="Close" type="Emphasized" press="_onCancel"/>
+   <Button id="button2onCancelMat" text="Close" type="Emphasized" press="_onCancel"/>
    </endButton>
      </Dialog>
 </core:FragmentDefinition>

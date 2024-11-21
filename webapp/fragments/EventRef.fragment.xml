@@ -2,7 +2,6 @@
  xmlns:smartField="sap.ui.comp.smartfield" xmlns:ndc="sap.ndc" xmlns:u="sap.ui.comp.valuehelpdialog">
     <Dialog title = "Event Details" id="dialog" >
         <f:SimpleForm
-        id="EvendID"
         editable="true"
         layout="ResponsiveGridLayout"
         labelSpanXL="3"
@@ -20,10 +19,10 @@
         singleContainerFullSize="true"
     >
         <f:content>
-        <Label id="_IDGenLabel1" text="Event ID" />
-        <Input id="idEventID" value="{parts:['EventModel>/EventID' , 'EventModel>/EventDescription'], formatter:'.formatter.concatenateColumn'}"  editable="false" />
-        <Label id="_IDGenLabel2" text="Reference Event ID" />
-        <Input id="idEventIDREF" value="{EventModel>/RefEventId}"  showSuggestion="false" showValueHelp="true" valueHelpRequest="onEventReference" change="onEventInputChange" /> 
+        <Label id="_IDGenLabel1EventRef" text="Event ID" />
+        <Input id="idEventIDEventRef" value="{parts:['EventModel>/EventID' , 'EventModel>/EventDescription'], formatter:'.formatter.concatenateColumn'}"  editable="false" />
+        <Label id="_IDGenLabel2EventRef" text="Reference Event ID" />
+        <Input id="idEventIDREFEventRef" value="{parts:['EventModel>/RefEventID' , 'EventModel>/RefEventDescription'], formatter:'.formatter.concatenateColumn'}"  showSuggestion="false" showValueHelp="true" valueHelpRequest="onEventReference" change="onEventInputChange" /> 
         </f:content>
     </f:SimpleForm>
     <beginButton>

@@ -1,6 +1,5 @@
 <core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m">
-    <SelectDialog
-        id="_IDGenSelectDialogEventREF"
+    <SelectDialog 
         title="Reference Event ID"
         class="sapUiPopupWithPadding"
         items="{EventRefModel>/}"
@@ -10,6 +9,6 @@
         liveChange="_handleEventREFValueHelpSearch"
         multiSelect="false" rememberSelections="true" showClearButton="true"
     >
-        <StandardListItem id="_IDGenStandardListItemEventREF" title="{EventRefModel>ReferenceEvent}" description="{EventRefModel>Description}"/>
+        <StandardListItem  title="{EventRefModel>ReferenceEvent}" description="{EventRefModel>Description}"/>
     </SelectDialog>
 </core:FragmentDefinition>

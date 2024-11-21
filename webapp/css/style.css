@@ -1,1 +1,12 @@
 /* Enter your custom styles here */
+.headerButtonWrapper .sapMBtn{
+   overflow-wrap: break-word;
+   height: auto !important;
+   padding: 5px;
+}
+.headerButtonWrapper .sapMBtnContent{
+    white-space:normal;
+    word-break: break-word;
+    text-align: center;
+    max-width: 150px;
+}

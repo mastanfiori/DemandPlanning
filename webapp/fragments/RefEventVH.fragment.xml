@@ -1,6 +1,6 @@
 <core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
 <!-- <VBox id="vbox"> -->
-<TableSelectDialog id="refeventIDVH"
+<TableSelectDialog 
         noDataText="No Activities Found"
         title="Select Reference EventID"
         liveChange=".onValueHelpREFEventSearch"
@@ -20,21 +20,21 @@
 		
     >
 	<columns>
-            <Column id="VHColumn11" hAlign="Left">
+            <Column id="VHColumn11REfVH" hAlign="Left">
                 <header>
-                    <Text id="VHText11" text="Reference EventID" />
+                    <Text id="VHText11REfVH" text="Reference EventID" />
                 </header>
             </Column>
-            <Column id="VHColumn21" demandPopin="true" hAlign="Left">
+            <Column id="VHColumn21REfVH" demandPopin="true" hAlign="Left">
                 <header>
-                    <Text id="VHText21" text="Reference EventID Description" />
+                    <Text id="VHText21REfVH" text="Reference EventID Description" />
                 </header>
             </Column>
 			</columns>
-			<ColumnListItem id="columlistid1" selected="{selected}">
+			<ColumnListItem id="columlistid1REfVH" selected="{selected}">
             <cells>
-			<Text id="columnitendata11" text="{oVHService>ReferenceEvent}" />
-                <Text id="columnitendata21" text="{oVHService>Description}" />
+			<Text  text="{oVHService>ReferenceEvent}" />
+                <Text  text="{oVHService>Description}" />
 			 </cells>
         </ColumnListItem>
 	</TableSelectDialog>

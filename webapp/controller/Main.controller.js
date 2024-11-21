@@ -7,16 +7,21 @@ sap.ui.define([
     "sap/ui/model/Filter",
 	"sap/ui/model/FilterOperator",
     'sap/m/Token',
-    "sap/ui/core/UIComponent"
+    "sap/ui/core/UIComponent",
+    "sap/ui/export/Spreadsheet",
+	"sap/ui/export/library",
+    "sap/ui/core/format/DateFormat"
 ],
     /**
      * @param {typeof sap.ui.core.mvc.Controller} Controller
      */
-    function (Controller,Fragment,JSONModel,ODataModel,formatter,Filter,FilterOperator,Token,UIComponent) {
+    function (Controller,Fragment,JSONModel,ODataModel,formatter,Filter,FilterOperator,Token,UIComponent,Spreadsheet,exportLibrary,DateFormat) {
         "use strict";
-
+        var EdmType = exportLibrary.EdmType;
         return Controller.extend("ns.deloitte.freeman.r1074.ricef1074demplandash.controller.Main", {
             formatter: formatter,
+
+           
             onInit: function () {
                 this._oSmartFilterBar = this.byId("smartFilterBar");
                 // debugger;
@@ -24,6 +29,7 @@ sap.ui.define([
                 this._oCustomInput = this.byId("multiInput");
                 this._oCustomDescription = this.byId("multiInput2");
                 this._oCustomRefEvent = this.byId("multiInput3");
+                this._oCustomPlant = this.byId("multiInput4");
                 //on enter in multi input
                 var fnValidator = function (args) {
                     var text = args.text;
@@ -41,6 +47,13 @@ sap.ui.define([
                     return new Token({ key: text, text: text });
                 };
                 this._oCustomRefEvent.addValidator(fnValidator3);
+                var fnValidator4 = function (args) {
+                    var text = args.text;
+                    return new Token({ key: text, text: text });
+                };
+                this._oCustomPlant.addValidator(fnValidator4);
+
+
                 var eventID={
                     "EventID":""
                 }
@@ -48,15 +61,19 @@ sap.ui.define([
                 // this.onFilterInit();
                 this.byId("smartFilterBar").attachInitialized(this.onFilterInit.bind(this));
 
-            //     this._oRouter = UIComponent.getRouterFor(this);
-			// this._oRouter.attachRoutePatternMatched(this._handleRouteMatched, this);
+                this._oRouter = UIComponent.getRouterFor(this);
+			this._oRouter.attachRoutePatternMatched(this._handleRouteMatched, this);
             this.vhModel = this.getOwnerComponent().getModel("oVHService");
             },
 
              //Set Detault Filter Value
              onFilterInit: function (oEvent) {
                 // debugger;
+                var dateFormat = sap.ui.core.format.DateFormat.getDateInstance({
+					pattern: "MM dd, yyyy"
+				});
                 var fromDate =new Date();
+                // fromDate = dateFormat.parse(sInputDate);
                 var prevDate = this._manipulateDate(fromDate,60,"sub");
                 var toDate = this._manipulateDate(fromDate,30,"add");
 
@@ -64,6 +81,7 @@ sap.ui.define([
                     "EventStartDate": {
                         "conditionTypeInfo": {
                             "name": "sap.ui.comp.config.condition.DateRangeType",
+                            
                             "data": {
                                 "operation": "DATERANGE",
                                 "value1": prevDate,
@@ -76,9 +94,20 @@ sap.ui.define([
                 };
 
                 var oSmartFilterBar = this.byId("smartFilterBar");
-                //Set SmartFilterBar initial values
+                //Set SmartFilterBar initial valuess
                 oSmartFilterBar.setFilterData(oDefaultFilter);
+                //date format (MM/dd/YYYY)
+                // debugger;
+                // oEvent.getSource().getAllFilterItems().forEach(function (oItem) {
+                //     debugger;
+                //     if (oItem.getControl().getMetadata()._sClassName === "sap.m.DatePicker") {
+                //         oItem.getControl().setDisplayFormat("MM.dd.yyyy");
+                //     }
+                // }.bind(this));
+                
+                // oSmartFilterBar.getControlByKey("Forecast").setDisplayFormat("MM.dd.yyyy");
 
+               
             },
 
             _manipulateDate: function (date, days, operation) {
@@ -96,19 +125,24 @@ sap.ui.define([
             },
 
             _handleRouteMatched: function(){
-                //debugger;
-                // this.onRebindTable();
-                // sap.ui.getCore().byId("table").getBinding("items").refresh();;
+                // debugger;
+                //Rebinding Table
+                var SmartTable = this.getView().byId("table").getBinding("items").getModel();
+                if(SmartTable){
+                    this.getView().byId("DemandPlanTable").rebindTable();
+                }
+               
             },
            
 
             onRebindTable: function(oEvent){
+                // debugger;
                 var mBindingParams = oEvent.getParameter("bindingParams"),
                 aSelectedItems = this._oCustomMultiInput.getSelectedItems();
                 var cSelectedItems = this._oCustomInput.getTokens();
                 var dSelectedItems = this._oCustomDescription.getTokens();
                 var rSelectedItems = this._oCustomRefEvent.getTokens();
-                // bSelectedItems = this._oCustomInput.getValue();
+                var bSelectedItems = this._oCustomPlant.getTokens();
                 aSelectedItems.forEach(function(oSelectedItem) {
                     mBindingParams.filters.push(
                         new Filter(
@@ -144,7 +178,18 @@ sap.ui.define([
                     // debugger;
                     mBindingParams.filters.push(
                         new Filter(
-                            "RefEventId",
+                            "RefEventID",
+                            FilterOperator.EQ,
+                            oSelectedItem.getText()
+                        )
+                    );
+                   
+                });
+                bSelectedItems.forEach(function(oSelectedItem) {
+                    // debugger;
+                    mBindingParams.filters.push(
+                        new Filter(
+                            "Plant",
                             FilterOperator.EQ,
                             oSelectedItem.getText()
                         )
@@ -235,6 +280,15 @@ sap.ui.define([
                        this._rDialog.open();
                 },
 
+                handleValueHelpPlant: function(oEvt){
+                    if (!this._pDialog) {
+                        this._pDialog = sap.ui.xmlfragment("ns.deloitte.freeman.r1074.ricef1074demplandash.fragments.PlantVH",this );
+                        this.getView().addDependent(this._pDialog);
+                       }
+           
+                       this._pDialog.open();
+                },
+
                 onProdOrderChange: function(oEvent){
                     var eventId = oEvent.getSource().getValue();
                 },
@@ -285,6 +339,21 @@ sap.ui.define([
                    
                 },
 
+                onValueHelpPlant: function(oEvent){
+                    var oBinding = oEvent.getSource().getBinding("items");
+                    oBinding.filter([]);
+                    // debugger;
+                    var oMultiInput = this.byId("multiInput4");
+                    var aContexts = oEvent.getParameter("selectedContexts");
+                    if(aContexts && aContexts.length > 0){
+                        aContexts.forEach(function(oSelectedItem) {
+                            oMultiInput.addToken(new Token({
+                                text: oSelectedItem.getObject().Plant
+                            }));
+                        });
+                    }    
+                },
+
                 onValueHelpEventIDSearch: function(oEvt){
                     var sValue = oEvt.getParameters().value;
                     var oFilter = new sap.ui.model.Filter(
@@ -308,7 +377,52 @@ sap.ui.define([
                                     "ReferenceEvent",
                         sap.ui.model.FilterOperator.Contains, sValue3
                                     );
-                        oEvent.getSource().getBinding("items").filter([oFilter3]);
+                        var oFilter4 = new sap.ui.model.Filter(
+                                        "Description",
+                            sap.ui.model.FilterOperator.Contains, sValue3
+                                        );
+                        var combFilter = new sap.ui.model.Filter({
+                            filters: [oFilter3,oFilter4],
+                            and:false
+                        });
+
+                        oEvent.getSource().getBinding("items").filter([combFilter]);
+                },
+
+                onValueHelpPlantSearch: function(oEvent){
+                    var Plant = oEvent.getParameters().value;
+                    var oFilter3 = new sap.ui.model.Filter(
+                                    "Plant",
+                        sap.ui.model.FilterOperator.Contains, Plant
+                                    );
+                        var oFilter4 = new sap.ui.model.Filter(
+                                        "PlantName",
+                            sap.ui.model.FilterOperator.Contains, Plant
+                                        );
+                        var combFilter = new sap.ui.model.Filter({
+                            filters: [oFilter3,oFilter4],
+                            and:false
+                        });
+
+                        oEvent.getSource().getBinding("items").filter([combFilter]);
+                },
+
+                _handleEventREFValueHelpSearch: function(oEvent){
+                    var srefValue = oEvent.getParameters().value;
+                    var oFilterref1 = new sap.ui.model.Filter(
+                                    "ReferenceEvent",
+                        sap.ui.model.FilterOperator.Contains, srefValue
+                                    );
+                        var oFilterref2 = new sap.ui.model.Filter(
+                                        "Description",
+                            sap.ui.model.FilterOperator.Contains, srefValue
+                                        );
+                        var combFilter = new sap.ui.model.Filter({
+                            filters: [oFilterref1,oFilterref2],
+                            and:false
+                        });
+
+                        oEvent.getSource().getBinding("items").filter([combFilter]);
                 },
     
                 onEnter: function(oEvent){
@@ -316,6 +430,11 @@ sap.ui.define([
                     // var binding = oEvent.getParameter("bindingParams");
                     // var oFilter = new sap.ui.model.Filter("EventID", sap.ui.model.FilterOperator.EQ, eventIDValue);
                     // binding.filters.push(oFilter);
+                },
+                onBeforeExport: function(oEvent){
+                    // debugger;
+                    // var oExportSettings = oEvent.getParameter("exportSettings");
+                    // oExportSettings.workbook = {columns:[{label: 'Event ID', property : 'EventID'},{label: 'Event Description', property : 'EventDescription'}]};
                 },
     
                 onRowSelection: function(oEvt){
@@ -326,7 +445,8 @@ sap.ui.define([
                     var statusData = oEvt.getSource().getSelectedContexts()[0].getObject().Status;
                     // var statusData = this.getView().byId("table").getContextByIndex(selectedItems[0]).getObject().Status;
                     var EventID = oEvt.getSource().getSelectedContexts()[0].getObject().EventID;
-                    var RefEventId = oEvt.getSource().getSelectedContexts()[0].getObject().RefEventId;
+                    var RefEventID = oEvt.getSource().getSelectedContexts()[0].getObject().RefEventID;
+                    var MasterRefEventId = oEvt.getSource().getSelectedContexts()[0].getObject().MasterRefEventId;
                     // if(statusData === "Completed"){
                     //     this.getView().byId("compDemandPlan").setEnabled(false);
                     //     sap.m.MessageBox.warning(" Planning data Completed for this event with reference event ID " + RefEventId + "  Do you want to proceed.", {
@@ -357,7 +477,7 @@ sap.ui.define([
                             
                         oRouter.navTo("object", {
                             eventId: navData.EventID,
-                            refId: navData.RefEventId,
+                            refId: navData.RefEventID,
                             status: navData.Status
                         });
     
@@ -367,20 +487,26 @@ sap.ui.define([
                     //   this.oSelectedIndices =this.getView().byId("table").getSelectedIndices();                  
                 },
                 onPress:function(oEvent){
+                    // debugger;
                     var Status = oEvent.getSource().getBindingContext().getProperty("Status"),
                         EventID = oEvent.getSource().getBindingContext().getProperty("EventID"),
-                        RefEventId = oEvent.getSource().getBindingContext().getProperty("RefEventId");
-                        
+                        RefEventID = oEvent.getSource().getBindingContext().getProperty("RefEventID");
+                        if(RefEventID === ""){
+                            RefEventID = "Empty";
+                        }
+                        else{
+
+                        }
                     if(Status === "Completed"){
                         // sap.m.MessageBox.warning(" Planning data Completed for this event with reference event ID " + RefEventId + "  Do you want to proceed.", {
                         //     actions: [sap.m.MessageBox.Action.YES,sap.m.MessageBox.Action.NO],
                         //     onClose: function (oAction) {
                         //         if (oAction === sap.m.MessageBox.Action.YES){
                         //             // var navData = oEvt.getSource().getSelectedContexts()[0].getObject();
-                                    var oRouter = sap.ui.core.UIComponent.getRouterFor(this);
+                        var oRouter = sap.ui.core.UIComponent.getRouterFor(this);
                                         oRouter.navTo("object", {
                                         eventId: EventID,
-                                        refId: RefEventId,
+                                        refId: RefEventID,
                                         status: Status
                                     });
                         //         }y
@@ -391,6 +517,12 @@ sap.ui.define([
                     else if(Status === "New"){
                         // this.getView().byId("compDemandPlan").setEnabled(true);
                         // sap.m.MessageBox.warning(" Planning data Not Started for this event with reference event ID " + EventID);
+                        var oRouter = sap.ui.core.UIComponent.getRouterFor(this);
+                        oRouter.navTo("object", {
+                        eventId: EventID,
+                        refId: RefEventID,
+                        status: Status
+                    });
                     }
 
                     else{
@@ -398,7 +530,7 @@ sap.ui.define([
                         
                         oRouter.navTo("object", {
                             eventId: EventID,
-                            refId: RefEventId,
+                            refId: RefEventID,
                             status: Status
                         });
                     }
@@ -420,10 +552,15 @@ sap.ui.define([
                         dataObj.EventID = lineHeader.EventID;
                         dataObj.EventDescription = lineHeader.EventDescription;
                         dataObj.EventStartDate = lineHeader.EventStartDate;
-                        dataObj.RefEventId = lineHeader.RefEventId;
+                        dataObj.RefEventID = lineHeader.RefEventID;
                         dataObj.Status = lineHeader.Status;
                         dataObj.Forecast = lineHeader.Forecast;
                         dataObj.Plant = lineHeader.Plant;
+                        dataObj.MasterRefEventId = lineHeader.MasterRefEventId;
+
+                        if(dataObj.RefEventID === "" || dataObj.RefEventID === undefined || dataObj.RefEventID === null || dataObj.RefEventID === "empty"){
+                            dataObj.RefEventID = dataObj.MasterRefEventId
+                        }
                         // eventArray.push(dataObj);
 
                     this.getOwnerComponent().getModel("EventModel").setData(dataObj);
@@ -481,22 +618,126 @@ sap.ui.define([
                     }.bind(this));
                 },
                 _handleEventREFValueHelpConfirm: function(oEvent){
+                    debugger;
                    var oSelectedREFID = oEvent.getParameter("selectedItem");
                     var sREFValue = oSelectedREFID.getTitle();
+                    var sREFDesc = oSelectedREFID.getDescription();
                     var data = this.getOwnerComponent().getModel("EventModel").getData();
-                    data.RefEventId = sREFValue;
+                    data.RefEventID = sREFValue;
+                    data.RefEventDescription = sREFDesc;
                     this.getOwnerComponent().getModel("EventModel").refresh();
                 },
     
                 onSave: function(oEvt){
                     var navData = this.getOwnerComponent().getModel("EventModel").getData();
+                        if(navData.RefEventID === ""){
+                            navData.RefEventID = "Empty";
+                        }
+                        else{
+
+                        }
+
                     var oRouter = sap.ui.core.UIComponent.getRouterFor(this);
                     oRouter.navTo("object", {
                         eventId: navData.EventID,
-                        refId: navData.RefEventId,
+                        refId: navData.RefEventID,
                         status: btoa(JSON.stringify(navData.Status))
                     });
+                },
+                onExport1: function(oEvent){
+                    var aCols, oBinding, oSettings, oSheet, oTable;
+
+			    oTable = this.byId("table");
+			    oBinding = oTable.getBinding("items");
+			// debugger;
+			    aCols = this.createColumnConfig();
+
+			oSettings = {
+				workbook: { columns: aCols },
+				dataSource: oBinding
+			};
+
+			oSheet = new Spreadsheet(oSettings);
+			oSheet.build()
+				.then(function() {
+					sap.m.MessageToast.show('Spreadsheet export has finished');
+				}).finally(function() {
+					oSheet.destroy();
+				});
+                },
+
+                createColumnConfig: function(oEvt){
+                    var aCols = [];
+        
+                    aCols.push({
+                        label: 'Event ID',
+                        property: 'EventID',
+                        type: EdmType.String
+                       
+                    });
+        
+                    aCols.push({
+                        label: 'Event Description',
+                        type: EdmType.String,
+                        property: 'EventDescription'
+                    });
+        
+                    aCols.push({
+                        label: 'Event Start Date',
+                        property: 'EventStartDate',
+                        type: EdmType.Date
+                    });
+        
+                    aCols.push({
+                        label: 'Supplying Plant',
+                        property: 'Plant',
+                        type: EdmType.String
+                    });
+        
+                    aCols.push({
+                        label: 'Plant Description',
+                        property: 'PlantDescription',
+                        type: EdmType.String
+                    });
+                    aCols.push({
+                        label: 'City',
+                        property: 'City',
+                        type: EdmType.String
+                    });
+        
+                    aCols.push({
+                        label: 'Status',
+                        property: 'Status',
+                        type: EdmType.String
+                    });
+        
+                    aCols.push({
+                        label: 'Forecast Lock Date',
+                        property: 'Forecast',
+                        type: EdmType.Date
+                       
+                    });
+        
+                    aCols.push({
+                        label: 'Reference Event ID',
+                        property: 'RefEventID'
+                    });
+                    aCols.push({
+                        label: 'Reference Event ID Description',
+                        property: 'RefEventDescription'
+                    });
+                    aCols.push({
+                        label: 'Master Reference EventID',
+                        property: 'MasterRefEventId'
+                    });
+                    aCols.push({
+                        label: 'Master Reference EventID Description',
+                        property: 'MasterRefEvntDescr'
+                    });
+                   
+                    return aCols;
                 }
+        
     
 
                    });

@@ -147,6 +147,11 @@
         "type": "sap.ui.model.json.JSONModel",
         "preload": true,
         "settings": {}
+      },
+      "filterModel":{
+        "type": "sap.ui.model.json.JSONModel",
+        "preload": true,
+        "settings": {}
       }
     },
     "resources": {

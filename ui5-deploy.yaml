@@ -16,10 +16,11 @@ builder:
         target:
           destination: fnsaprises4dev
           url: http://fns4dev:80/
+          client: '100'
         app:
           name: ZDEMDPLAN_1074
           description: Demand Planning Dashboard
           package: ZLOMD
-          transport: DSRK901378
+          transport: DSRK906475
         exclude:
           - /test/
