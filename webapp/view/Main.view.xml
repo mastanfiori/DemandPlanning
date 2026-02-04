@@ -32,7 +32,7 @@
 
                         </smartFilterBar:ControlConfiguration>
                         <smartFilterBar:ControlConfiguration id="_IDEGen_controlconfiguration12" key="EventDescription" index="2" label="{i18n>EventDescription}" groupId="_BASIC"
-						width="300px" mandatory="notMandatory" visibleInAdvancedArea="true">
+						width="300px" mandatory="notMandatory" visibleInAdvancedArea="true" visible="false">
                         <smartFilterBar:customControl>
 						<!-- <Input id="input" value="{EventIDModel>/EventID}" showClearIcon="true" change="onEnter" valueHelpRequest=".handleValueHelpEvent" showValueHelp="true"/> -->
                         <MultiInput id="multiInput2" valueHelpRequest=".handleValueHelpEventDes" showSuggestion="true" >

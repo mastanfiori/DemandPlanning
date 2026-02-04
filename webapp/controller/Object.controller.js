@@ -19,12 +19,14 @@ sap.ui.define([
 	"sap/ui/core/Element",
 	"sap/m/p13n/Engine",
 	"sap/m/TablePersoController",
-	"ns/deloitte/freeman/r1074/ricef1074demplandash/model/MyPersoService"
+	"ns/deloitte/freeman/r1074/ricef1074demplandash/model/MyPersoService",
+	"sap/m/Table",
+	"sap/ui/layout/form/SimpleForm"
 	
 
 ], function (Controller, ODataModel, JSONModel, Fragment, Filter, FilterOperator, formatter, Spreadsheet, exportLibrary,
 	SearchField, UIColumn, MColumn, ColumnListItem, Label, Text, Sorter, Token,
-	Element, Engine, TablePersoController, MyPersoService) {
+	Element, Engine, TablePersoController, MyPersoService,Table, SimpleForm) {
 	"use strict";
 
 	//Defect 419809 Start//
@@ -41,7 +43,13 @@ sap.ui.define([
 			i18nResourceModel = this.getOwnerComponent().getModel("i18n").getResourceBundle();
 			this.oModel = this.getOwnerComponent().getModel("oNewService");
 			this.vhModel = this.getOwnerComponent().getModel("oVHService");
+			this.valuehelpModel = this.getOwnerComponent().getModel("oVHLoadList");
 			this._oCustomMaterial = this.byId("multiInput33");
+			// var fnValidator = function (args) {
+			// 	var text = args.text;
+			// 	return new Token({ key: text, text: text });
+			// };
+			// this._oCustomMaterial.addValidator(fnValidator);
 			//Defect 419809 Start//
 			// this.createHeaderMenus();
 			// this.sCurrentFilterValue = "";
@@ -59,6 +67,15 @@ sap.ui.define([
 			//11oct
 			// this._registerForP13n();
 			this._uniqueValues = {};
+			// defect 433966
+			// var oTable = this.byId("itemTable");
+			// var oBinding = oTable.getBinding("items");
+			// var oSorter = new sap.ui.model.Sorter("WGBEZ", false);
+			// oBinding.sort(oSorter);
+
+			//value help 
+			// this._oWhiteSpacesInput = this.byId("multiInput33");
+			this._oCustomMaterial.addValidator(this._onMultiInputValidate);
 		},
 		_onRoutePatternMatched: function (oEvent) {
 			// debugger;
@@ -176,6 +193,8 @@ sap.ui.define([
 				payload.HeaderToItemNav = ItemDataArray;
 
 				this.getOwnerComponent().getModel("ItemViewModel").setData(payload);
+				// defect 433966
+				this._applyDefaultSort();
 				this.onEventEndDate();
 				this.onRolloverDate();
 				// this.onEventCloseDate();
@@ -270,6 +289,8 @@ sap.ui.define([
 				qtyDeleteArray = qtyDeleteArray.filter(item => item.Estquantity !== qtyToRemove)
 				payload.HeaderToItemNav = qtyDeleteArray;
 				this.getOwnerComponent().getModel("ItemViewModel").setData(payload);
+				// defect 433966
+				this._applyDefaultSort();
 				this.onEventEndDate();
 				this.onRolloverDate();
 				// this.onEventCloseDate();
@@ -323,6 +344,18 @@ sap.ui.define([
 				payload.Showcleardate = new Date();
 			}
 			this.getOwnerComponent().getModel("ItemViewModel").refresh();
+		},
+		_applyDefaultSort: function(){
+			// debugger;
+			var oTable = this.getView().byId("itemtable");
+			var oBinding = oTable.getBinding("items");
+			var aSorters = [
+				new sap.ui.model.Sorter("WGBEZ", false),
+				new sap.ui.model.Sorter("EWBEZ", false),
+				new sap.ui.model.Sorter("Matcattypedesc", false),
+				new sap.ui.model.Sorter("Maktx", false),
+			];
+			oBinding.sort(aSorters);
 		},
 
 		onRebindItemTable: function () {
@@ -566,13 +599,294 @@ sap.ui.define([
 
 		
 		_onNewMaterial: function (oEvent) {
-			if (!this._mDialog) {
-				this._mDialog = sap.ui.xmlfragment("ns.deloitte.freeman.r1074.ricef1074demplandash.fragments.MaterialVH", this);
-				this.getView().addDependent(this._mDialog);
+			// if (!this._mDialog) {
+			// 	this._mDialog = sap.ui.xmlfragment("ns.deloitte.freeman.r1074.ricef1074demplandash.fragments.MaterialVH", this);
+			// 	this.getView().addDependent(this._mDialog);
+			// }
+
+			// this._mDialog.open();
+			var payloadData = this.getOwnerComponent().getModel("ItemViewModel").getData().HeaderToItemNav;
+			
+			this._oBasicSearchField = new SearchField({
+				search: function() {
+					this.oWhitespaceDialog.getFilterBar().search();
+				}.bind(this)
+			});
+			if (!this.pWhitespaceDialog) {
+				this.pWhitespaceDialog = this.loadFragment({
+					name: "ns.deloitte.freeman.r1074.ricef1074demplandash.fragments.MaterialVH"
+				});
 			}
 
-			this._mDialog.open();
+			this.pWhitespaceDialog.then(function(oWhitespaceDialog) {
+				var oFilterBar = oWhitespaceDialog.getFilterBar();
+				this.oWhitespaceDialog = oWhitespaceDialog;
+				if (this._bWhitespaceDialogInitialized) {
+					// Re-set the tokens from the input and update the table
+					oWhitespaceDialog.setTokens([]);
+					oWhitespaceDialog.setTokens(this._oCustomMaterial.getTokens());
+					oWhitespaceDialog.update();
+
+					oWhitespaceDialog.open();
+					return;
+				}
+				this.getView().addDependent(oWhitespaceDialog);
+
+				// Set key fields for filtering in the Define Conditions Tab
+				oWhitespaceDialog.setRangeKeyFields([{
+					label: "Material",
+					key: "Material"
+				}]);
+
+				// Set Basic Search for FilterBar
+				oFilterBar.setFilterBarExpanded(false);
+				oFilterBar.setBasicSearch(this._oBasicSearchField);
+
+				// Re-map whitespaces
+				// oFilterBar.determineFilterItemByName("Description").getControl().setTextFormatter(this._inputTextFormatter);
+				// debugger;
+				oWhitespaceDialog.getTableAsync().then(function (oTable) {
+					// oTable.setId("MaterialValuehelpDialog");
+					// oTable.data("valuehelpId", "MaterialValueHelpTable");
+					oTable.setModel(this.oModel);
+
+					// For Desktop and tabled the default table is sap.ui.table.Table
+					if (oTable.bindRows) {
+						oTable.addColumn(new UIColumn({label: "Material", template: "oVHService>Material"}));
+						oTable.addColumn(new UIColumn({label: "Description", template: "oVHService>Description"}));
+						oTable.addColumn(new UIColumn({label: "Material Category", template: "oVHService>MatCatDesc", sortProperty:"MatCatDesc"}));
+						oTable.addColumn(new UIColumn({label: "Material Sub Category", template: "oVHService>MatSubCatDesc"}));
+						oTable.addColumn(new UIColumn({label: "Material Category Type", template: "oVHService>MatCatTypeDesc"}));
+						oTable.bindAggregation("rows", {
+							path: "oVHService>/MaterialValueHelp",
+							events: {
+								dataReceived: function() {
+									oWhitespaceDialog.update();
+								}
+							}
+						});
+					}
+
+					oTable.attachEventOnce("rowsUpdated", function(){
+						// oTable.sort(oTable.getColumns()[2], sap.ui.table.SortOrder.Ascending);
+						var oBinding = oTable.getBinding("rows");
+						if(oBinding){
+							var vSorters = [
+								new sap.ui.model.Sorter("MatCatDesc" , false),
+								new sap.ui.model.Sorter("MatSubCatDesc" , false),
+								new sap.ui.model.Sorter("MatCatTypeDesc" , false)
+							];
+							oBinding.sort(vSorters);
+						}
+						
+					});
+
+					oTable.attachRowSelectionChange(function(oEvent){
+						// debugger;
+						var SlectedIndex = oEvent.getParameter("rowIndex");
+						var oSelectedContext = oTable.getContextByIndex(SlectedIndex);
+						if(oSelectedContext === null){
+
+						}
+						else{
+							var SelectedData = oSelectedContext.getObject();
+						var selectMaterial = SelectedData.Material;
+						// var payloadData = this.getOwnerComponent().getModel("ItemViewModel").getData().HeaderToItemNav;
+			for (var j = 0; j < payloadData.length; j++) {
+				if (selectMaterial === payloadData[j].Matnr) {
+					var validIndex = oTable.getSelectedIndices().find(function(index){
+						var RowContent = oTable.getContextByIndex(index);
+						return RowContent && RowContent.getObject().Material === selectMaterial;
+					});
+					if(validIndex !== undefined){
+						oTable.removeSelectionInterval(validIndex, validIndex);
+						sap.m.MessageToast.show(selectMaterial + "   is already exsists in Demand Planning Table.")
+					}
+					// oEvent.getParameter("listItem").setSelected(false);
+					// sap.m.MessageToast.show(selectMaterial + "   is already exsists in Demand Planning Table.")
+				}
+				else {
+
+				}
+			}
+						}
+						
+					});
+
+					// For Mobile the default table is sap.m.Table
+					// if (oTable.bindItems) {
+					// 	oTable.addColumn(new MColumn({header: new Label({text: "Material"})}));
+					// 	oTable.addColumn(new MColumn({header: new Label({text: "Description"})}));
+					// 	oTable.bindItems({
+					// 		path: "oVHService>/MaterialValueHelp",
+					// 		template: new ColumnListItem({ 
+					// 			cells: [ new Text({ text: "{oVHService>Material}" }), 
+					// 				new Text({ text: "{oVHService>Description}" }) ] 
+					// 			}),
+					// 		events: {
+					// 			dataReceived: function() {
+					// 				oWhitespaceDialog.update();
+					// 			}
+					// 		}
+					// 	});
+					// }
+
+					oWhitespaceDialog.update();
+				}.bind(this));
+
+				oWhitespaceDialog.setTokens(this._oCustomMaterial.getTokens());
+				this._bWhitespaceDialogInitialized = true;
+				oWhitespaceDialog.open();
+				this._applyvaluehelpSort();
+			}.bind(this));
+				},
+
+				onValueHelpCancelPress: function () {
+					this.oWhitespaceDialog.close();
+				},
+
+				_onMultiInputValidate: function(oArgs) {
+			var sWhitespace = " ",
+				sUnicodeWhitespaceCharacter = "\u00A0"; // Non-breaking whitespace
+
+			if (oArgs.suggestionObject) {
+				var oObject = oArgs.suggestionObject.getBindingContext().getObject(),
+					oToken = new Token(),
+					sOriginalText = oObject.Material.replaceAll((sWhitespace + sWhitespace), (sWhitespace + sUnicodeWhitespaceCharacter));
+
+				// oToken.setKey(oObject.Material);
+				// oToken.setText(oObject.Description + " (" + sOriginalText + ")");
+				oToken.setText(sOriginalText);
+				return oToken;
+			}
+			return null;
 		},
+
+		onFilterBarSearch: function (oEvent) {
+			debugger;
+			var sSearchQuery = this._oBasicSearchField.getValue(),
+				aSelectionSet = oEvent.getParameter("selectionSet");
+
+			var aFilters = aSelectionSet.reduce(function (aResult, oControl) {
+				if (oControl.getValue()) {
+					aResult.push(new Filter({
+						path: oControl.getName(),
+						operator: FilterOperator.Contains,
+						value1: oControl.getValue()
+					}));
+				}
+
+				return aResult;
+			}, []);
+
+			aFilters.push(new Filter({
+				filters: [
+					new Filter({ path: "Material", operator: FilterOperator.Contains, value1: sSearchQuery }),
+					new Filter({ path: "Description", operator: FilterOperator.Contains, value1: sSearchQuery }),
+					new Filter({ path: "MatCatDesc", operator: FilterOperator.Contains, value1: sSearchQuery }),
+					new Filter({ path: "MatSubCatDesc", operator: FilterOperator.Contains, value1: sSearchQuery }),
+					new Filter({ path: "MatCatTypeDesc", operator: FilterOperator.Contains, value1: sSearchQuery })
+				],
+				and: false
+			}));
+
+			this._filterTable(new Filter({
+				filters: aFilters,
+				and: true
+			}));
+		},
+
+		_filterTable: function (oFilter) {
+			var oVHD = this.oWhitespaceDialog;
+
+			oVHD.getTableAsync().then(function (oTable) {
+				if (oTable.bindRows) {
+					oTable.getBinding("rows").filter(oFilter);
+				}
+				if (oTable.bindItems) {
+					oTable.getBinding("items").filter(oFilter);
+				}
+
+				// This method must be called after binding update of the table.
+				oVHD.update();
+			});
+		},
+
+		onValueHelpOkPress: function (oEvent) {
+			
+			var aTokens = oEvent.getParameter("tokens");
+			this._oCustomMaterial.setTokens(aTokens);
+			this.oWhitespaceDialog.close();
+			this._onPost();
+		},
+
+
+
+		_applyvaluehelpSort: function(){
+			// debugger;
+			// var oTable = sap.ui.getCore().byId("__dialog0-table");
+			// var oBinding = oTable.getBinding("rows");
+			// var aSorters = [
+			// 	new sap.ui.model.Sorter("MatCatDesc", false),
+				
+			// ];
+			// oBinding.sort(aSorters);
+		},
+
+		onHandleSuggestMaterial: function(oEvent){
+			var aFilters = [];   
+			 var sTerm = oEvent.getParameter("suggestValue");
+    if (sTerm) {       
+		 aFilters.push(new sap.ui.model.Filter("Material", sap.ui.model.FilterOperator.Contains, sTerm));
+    }
+    oEvent.getSource().getBinding("suggestionItems").filter(aFilters);
+    //do not filter the provided suggestions before showing them to the user - important
+    oEvent.getSource().setFilterSuggests(false);
+		},
+
+		onHandleSuggestDesc: function(oEvent){
+			var aFilters = [];   
+			 var sTerm = oEvent.getParameter("suggestValue");
+    if (sTerm) {       
+		 aFilters.push(new sap.ui.model.Filter("Description", sap.ui.model.FilterOperator.Contains, sTerm));
+    }
+    oEvent.getSource().getBinding("suggestionItems").filter(aFilters);
+    //do not filter the provided suggestions before showing them to the user - important
+    oEvent.getSource().setFilterSuggests(false);
+		},
+
+		onHandleSuggestMatCat: function(oEvent){
+			var aFilters = [];   
+			 var sTerm = oEvent.getParameter("suggestValue");
+    if (sTerm) {       
+		 aFilters.push(new sap.ui.model.Filter("MaterialCategoryDesc", sap.ui.model.FilterOperator.Contains, sTerm));
+    }
+    oEvent.getSource().getBinding("suggestionItems").filter(aFilters);
+    //do not filter the provided suggestions before showing them to the user - important
+    oEvent.getSource().setFilterSuggests(false);
+		},
+		onHandleSuggestMatSubCat: function(oEvent){
+			var aFilters = [];   
+			 var sTerm = oEvent.getParameter("suggestValue");
+    if (sTerm) {       
+		 aFilters.push(new sap.ui.model.Filter("MaterialSubCategoryDesc", sap.ui.model.FilterOperator.Contains, sTerm));
+    }
+    oEvent.getSource().getBinding("suggestionItems").filter(aFilters);
+    //do not filter the provided suggestions before showing them to the user - important
+    oEvent.getSource().setFilterSuggests(false);
+		},
+		onHandleSuggestSubCatType: function(oEvent){
+			var aFilters = [];   
+			 var sTerm = oEvent.getParameter("suggestValue");
+    if (sTerm) {       
+		 aFilters.push(new sap.ui.model.Filter("MaterialCatTypeDesc", sap.ui.model.FilterOperator.Contains, sTerm));
+    }
+    oEvent.getSource().getBinding("suggestionItems").filter(aFilters);
+    //do not filter the provided suggestions before showing them to the user - important
+    oEvent.getSource().setFilterSuggests(false);
+		},
+
+		// },
 
 		onMaterialValueChange: function (oEvent) {
 			// debugger;
@@ -596,18 +910,24 @@ sap.ui.define([
 
 		},
 		onValueHelpEventDes: function (oEvt) {
-			var oBinding = oEvt.getSource().getBinding("items");
-			oBinding.filter([]);
+			// var oBinding = oEvt.getSource().getBinding("items");
+			// oBinding.filter([]);
+			var aSelectedItems = this._oValueHelpTable.getSelectedItems();
+			var aSelectedData = aSelectedItems.map(function(oItem){
+				return oItem.getBindingContext("oVHService").getObject();
+			});
 			var MaterialArr = [];
 			var oMultiInput = this.byId("multiInput33");
-			var aContexts = oEvt.getParameter("selectedContexts");
-			if (aContexts && aContexts.length > 0) {
-				aContexts.forEach(function (oSelectedItem) {
+			// var aContexts = oEvt.getParameter("selectedContexts");
+			if (aSelectedData && aSelectedData.length > 0) {
+				aSelectedData.forEach(function (oSelectedItem) {
 					oMultiInput.addToken(new Token({
-						text: oSelectedItem.getObject().Material
+						// text: oSelectedItem.getObject().Material
+						text: oSelectedItem.Material
 					}));
 				});
 			}
+			this._oValueHelpDialog.close();
 			this._onPost(MaterialArr);
 		},
 		onValueHelpEventDesSearch: function (oEvent) {
@@ -630,11 +950,11 @@ sap.ui.define([
 
 		//on Material Value help Post Function
 		_onPost: function (oEvent) {
-			// debugger;
+			debugger;
 			var header = this.getOwnerComponent().getModel("ItemViewModel").getData();
 			var obj = this.getOwnerComponent().getModel("ItemViewModel").getData().HeaderToItemNav;
 			var matData = this.getOwnerComponent().getModel("MatModel").getData();
-			var Material = matData.material;
+			// var Material = matData.material;
 			var eventid = header.Eventid;
 			var dFilters = [];
 			var rSelectedItems = this._oCustomMaterial.getTokens();
@@ -643,7 +963,7 @@ sap.ui.define([
 					new Filter(
 						"material",
 						FilterOperator.EQ,
-						oSelectedItem.getText()
+						oSelectedItem.getKey()
 					)
 
 				);
@@ -654,9 +974,9 @@ sap.ui.define([
 			// 	and:true
 			// })
 			var dPath = "/AddMaterial";
-			var sFilters = [];
-			sFilters.push(new sap.ui.model.Filter("material", sap.ui.model.FilterOperator.EQ, Material));
-			sFilters.push(new sap.ui.model.Filter("eventid", sap.ui.model.FilterOperator.EQ, eventid));
+			// var sFilters = [];
+			// sFilters.push(new sap.ui.model.Filter("material", sap.ui.model.FilterOperator.EQ, Material));
+			// sFilters.push(new sap.ui.model.Filter("eventid", sap.ui.model.FilterOperator.EQ, eventid));
 			var oSuccess = function (oData) {
 				// debugger;
 				for (var i = 0; oData.results.length > i; i++) {
@@ -927,7 +1247,7 @@ sap.ui.define([
 
 		//Defect 419809 Start//
 		onColumnPress: function (oEvent) {
-			debugger;
+			// debugger;
 			var oTable = this.byId("itemtable");
 			var oBinding = oTable.getBinding("items");
 			var filInput = this.getOwnerComponent().getModel("filterModel").getData();
@@ -1094,7 +1414,7 @@ sap.ui.define([
 			this._uniqueValues={};
 		},
 		_prepareFilterItems: function(oEvt){
-			debugger;
+			// debugger;
 			var oModel = this.getView().getModel("ItemViewModel"); 
 			var aData = oModel.getProperty("/HeaderToItemNav");
 			 // Define the fields to process 

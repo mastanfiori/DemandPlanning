@@ -1,4 +1,110 @@
-<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m">
+<core:FragmentDefinition 	xmlns="sap.ui.comp.valuehelpdialog"
+	xmlns:m="sap.m"
+	xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:core="sap.ui.core">
+
+
+	<ValueHelpDialog
+		title="Product"
+		ok=".onValueHelpOkPress"
+		cancel=".onValueHelpCancelPress"
+		supportRanges="true"
+		key="Material"
+		descriptionKey="MatCatDesc">
+		<filterBar>
+			<fb:FilterBar advancedMode="true" search=".onFilterBarSearch" isRunningInValueHelpDialog="true">
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem
+						groupName="__$INTERNAL$"
+						name="Material"
+						label="Material"
+						visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="Material"  showSuggestion="true"  suggest="onHandleSuggestMaterial"
+                             suggestionItems="{
+										path: 'oVHService>/MaterialValueHelp',
+										sorter: { path: 'Material' }
+									}">
+                            <m:suggestionItems>
+                            <core:Item key="{oVHService>Material}" text="{oVHService>Material}"></core:Item>
+                            </m:suggestionItems>
+                            </m:Input>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem
+						groupName="__$INTERNAL$"
+						name="Description"
+						label="Description"
+						visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="Description"  showSuggestion="true" showValueHelp="false" startSuggestion="1" suggest="onHandleSuggestDesc"
+                             suggestionItems="{
+										path: 'oVHService>/MaterialValueHelp',
+										sorter: { path: 'Description' }
+									}">
+                            <m:suggestionItems>
+                            <core:Item key="{oVHService>Description}" text="{oVHService>Description}"></core:Item>
+                            </m:suggestionItems>
+                            </m:Input>
+						</fb:control>
+					</fb:FilterGroupItem>
+                    <fb:FilterGroupItem
+						groupName="__$INTERNAL$"
+						name="MatCatDesc"
+						label="Material Category"
+						visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="MatCatDesc"  showSuggestion="true" showValueHelp="false" suggest="onHandleSuggestMatCat"
+                             suggestionItems="{
+										path: 'oVHService>/MaterialCatVH',
+										sorter: { path: 'MaterialCategoryDesc' }
+									}">
+                            <m:suggestionItems>
+                            <core:Item key="{oVHService>MaterialCategoryDesc}" text="{oVHService>MaterialCategoryDesc}"></core:Item>
+                            </m:suggestionItems>
+                            </m:Input>
+						</fb:control>
+					</fb:FilterGroupItem>
+                    <fb:FilterGroupItem
+						groupName="__$INTERNAL$"
+						name="MatSubCatDesc"
+						label="Material Sub Category"
+						visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="MatSubCatDesc"  showSuggestion="true" showValueHelp="false" suggest="onHandleSuggestMatSubCat"
+                             suggestionItems="{
+										path: 'oVHService>/MaterialSubCatVH',
+										sorter: { path: 'MaterialSubCategoryDesc' }
+									}">
+                            <m:suggestionItems>
+                            <core:Item key="{oVHService>MaterialSubCategoryDesc}" text="{oVHService>MaterialSubCategoryDesc}"></core:Item>
+                            </m:suggestionItems>
+                            </m:Input>
+						</fb:control>
+					</fb:FilterGroupItem>
+                    <fb:FilterGroupItem
+						groupName="__$INTERNAL$"
+						name="MatCatTypeDesc"
+						label="Material Category Type"
+						visibleInFilterBar="true">
+						<fb:control>
+							<m:Input name="MatCatTypeDesc"  showSuggestion="true" showValueHelp="false" suggest="onHandleSuggestDescSubCatType"
+                             suggestionItems="{
+										path: 'oVHService>/MaterialCatType',
+										sorter: { path: 'MaterialCatTypeDesc' }
+									}">
+                            <m:suggestionItems>
+                            <core:Item key="{oVHService>MaterialCatTypeDesc}" text="{oVHService>MaterialCatTypeDesc}"></core:Item>
+                            </m:suggestionItems>
+                            </m:Input>
+						</fb:control>
+					</fb:FilterGroupItem>
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+		</filterBar>
+	</ValueHelpDialog>
+
+
 <!-- <TableSelectDialog id="MaterialVH"
         noDataText="No Activities Found"
         title="Select Material"
@@ -52,7 +158,7 @@
     </SelectDialog> -->
 
 
-    <TableSelectDialog 
+    <!-- <TableSelectDialog 
         noDataText="No Activities Found"
         title="Select New Material"
         liveChange=".onValueHelpEventDesSearch"
@@ -90,5 +196,9 @@
                 <Text  text="{oVHService>Description}" />
 			 </cells>
         </ColumnListItem>
-	</TableSelectDialog>
+	</TableSelectDialog> -->
+
+
+
+
 </core:FragmentDefinition>

@@ -25,12 +25,13 @@ sap.ui.define([
             onInit: function () {
                 this._oSmartFilterBar = this.byId("smartFilterBar");
                 // debugger;
+                // Filters
                 this._oCustomMultiInput = this.byId("multiComboBox");
                 this._oCustomInput = this.byId("multiInput");
                 this._oCustomDescription = this.byId("multiInput2");
                 this._oCustomRefEvent = this.byId("multiInput3");
                 this._oCustomPlant = this.byId("multiInput4");
-                //on enter in multi input
+                //Set tokens to Multiinput fields
                 var fnValidator = function (args) {
                     var text = args.text;
                     return new Token({ key: text, text: text });
@@ -66,7 +67,7 @@ sap.ui.define([
             this.vhModel = this.getOwnerComponent().getModel("oVHService");
             },
 
-             //Set Detault Filter Value
+             //Set Detault date filter Value
              onFilterInit: function (oEvent) {
                 // debugger;
                 var dateFormat = sap.ui.core.format.DateFormat.getDateInstance({
@@ -356,11 +357,23 @@ sap.ui.define([
 
                 onValueHelpEventIDSearch: function(oEvt){
                     var sValue = oEvt.getParameters().value;
-                    var oFilter = new sap.ui.model.Filter(
-                                    "EventID",
-                        sap.ui.model.FilterOperator.Contains, sValue
-                                    );
-                        oEvt.getSource().getBinding("items").filter([oFilter]);
+                    var oFilter1  = new sap.ui.model.Filter(
+                                        "EventID",
+                            sap.ui.model.FilterOperator.Contains, sValue );
+                    var oFilter2  = new sap.ui.model.Filter(
+                                "EventDescription",
+                    sap.ui.model.FilterOperator.Contains, sValue );
+                    var oBothFilter = new sap.ui.model.Filter({
+                        filters: [oFilter1, oFilter2],
+                        and: false
+                    });
+                    var oBinding = oEvt.getSource().getBinding("items");
+                    oBinding.filter(oBothFilter);
+                    // var oFilter = new sap.ui.model.Filter(
+                    //                 "EventID",
+                    //     sap.ui.model.FilterOperator.Contains, sValue
+                    //                 );
+                    //     oEvt.getSource().getBinding("items").filter([oFilter]);
                 },
 
                 onValueHelpEventDesSearch: function(oEvt){

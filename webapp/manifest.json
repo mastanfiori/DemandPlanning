@@ -40,6 +40,14 @@
           "localUri": "localService/ZUI_LMD_DEMAND_VH_V2/metadata.xml"
          
         }
+      },
+      "ZAPI_LMD_LOAD_LIST_V2": {
+        "uri": "/sap/opu/odata/sap/ZAPI_LMD_LOAD_LIST_V2/",
+        "type": "OData",
+        "settings": {
+          "localUri": "localService/ZAPI_LMD_LOAD_LIST_V2/metadata.xml"
+         
+        }
       }
     }
   },
@@ -111,6 +119,16 @@
       "oVHService": {
         "type": "sap.ui.model.odata.v2.ODataModel",
         "dataSource": "ZUI_LMD_DEMAND_VH_V2",
+        "preload": true,
+        "settings": {
+          "defaultOperationMode": "Server",
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "InLine"
+        }
+      },
+      "oVHLoadList": {
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "dataSource": "ZAPI_LMD_LOAD_LIST_V2",
         "preload": true,
         "settings": {
           "defaultOperationMode": "Server",
